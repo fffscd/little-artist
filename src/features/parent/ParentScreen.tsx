@@ -23,7 +23,7 @@ export function ParentScreen({ soundEnabled, artworks, onSoundChange, onDeleteAr
         <button className={soundEnabled ? 'switch on' : 'switch'} onClick={() => onSoundChange(!soundEnabled)} aria-label="切换语音提示"><span /></button>
       </section>
       <section className="infoCard"><h2>隐私说明</h2><p>课程进度、草稿和作品只保存在当前设备，不会上传。重复添加到主屏幕会形成独立的作品空间。</p></section>
-      <section className="infoCard"><h2>添加到 iPad 主屏幕</h2><ol><li>用 Safari 打开网站</li><li>点击分享按钮</li><li>选择“添加到主屏幕”</li></ol></section>
+      <section className="infoCard"><h2>添加到主屏幕</h2><ol><li>用 Safari 或 Chrome 打开网站</li><li>点击分享或菜单按钮</li><li>选择“添加到主屏幕”</li></ol></section>
       {artworks.length > 0 && <section className="parentArtworkList"><h2>管理作品</h2>{artworks.map((artwork) => <div key={artwork.id}><span>{new Date(artwork.createdAt).toLocaleDateString('zh-CN')}</span><button onClick={() => onDeleteArtwork(artwork.id)}>删除</button></div>)}</section>}
       <section className="dangerCard"><h2>清除本机内容</h2><p>持续按住三秒，删除全部作品、草稿和进度。</p><button className="dangerButton" aria-label="长按清除全部数据" onPointerDown={startClear} onPointerUp={cancelClear} onPointerLeave={cancelClear} onPointerCancel={cancelClear}>长按清除全部数据</button></section>
     </main>

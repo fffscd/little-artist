@@ -24,6 +24,14 @@ async function expectControlsInsideViewport(page: Page) {
   }
 }
 
+async function expectNavigationAfterToolbar(page: Page) {
+  const toolbarBox = await page.getByLabel('画笔工具').boundingBox()
+  const navigationBox = await page.getByRole('navigation', { name: '课程步骤' }).boundingBox()
+  expect(toolbarBox).not.toBeNull()
+  expect(navigationBox).not.toBeNull()
+  expect(navigationBox!.y).toBeGreaterThanOrEqual(toolbarBox!.y + toolbarBox!.height)
+}
+
 async function openSunLesson(page: Page) {
   await page.goto('./')
   await dismissOnboarding(page)
@@ -52,6 +60,7 @@ test('手机首页和课程工具没有横向溢出', async ({ page }) => {
   await expect(page.getByLabel('画笔粗细', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: '长按清空画布' })).toBeVisible()
   await expectControlsInsideViewport(page)
+  await expectNavigationAfterToolbar(page)
 
   const canvasBox = await page.getByLabel('画画区域').boundingBox()
   expect(canvasBox?.height).toBeGreaterThanOrEqual(260)

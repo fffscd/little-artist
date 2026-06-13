@@ -161,7 +161,7 @@ h1, h2, p { margin-top: 0; }
   .colorTools, .widthTools { gap: 4px; padding-right: 0; border-right: 0; }
   .colorTools button, .widthTools button, .toolButton { width: 100%; min-width: 0; min-height: 44px; border-radius: 12px; }
   .colorTools button::after { width: 24px; height: 24px; }
-  .stepNavigation { position: sticky; z-index: 5; bottom: 0; width: 100%; gap: 8px; padding: 8px 0 max(4px, env(safe-area-inset-bottom)); background: linear-gradient(#fff7e800, var(--cream) 22%); }
+  .stepNavigation { position: static; width: 100%; gap: 8px; padding: 8px 0 max(4px, env(safe-area-inset-bottom)); }
   .stepNavigation button { flex: 1; min-width: 0; padding: 0 10px; }
 
   .standardScreen { padding: 18px 12px 36px; }

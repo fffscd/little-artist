@@ -201,11 +201,8 @@ Add these rules:
 
 ```css
 .stepNavigation {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
+  position: static;
   padding: 8px 0 max(4px, env(safe-area-inset-bottom));
-  background: linear-gradient(#fff7e800, var(--cream) 22%);
 }
 .stepNavigation button { flex: 1; min-width: 0; padding: 0 10px; }
 .standardScreen { padding: 18px 12px 36px; }

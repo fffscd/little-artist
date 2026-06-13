@@ -11,8 +11,8 @@ export default defineConfig({
     reuseExistingServer: !process.env.GITHUB_ACTIONS,
   },
   projects: [
-    { name: 'ipad-landscape', use: { ...devices['iPad (gen 7) landscape'] } },
-    { name: 'ipad-portrait', use: { ...devices['iPad (gen 7)'] } },
+    { name: 'ipad-landscape', testMatch: /(?:child-flow|offline)\.spec\.ts/, use: { ...devices['iPad (gen 7) landscape'] } },
+    { name: 'ipad-portrait', testMatch: /(?:child-flow|offline)\.spec\.ts/, use: { ...devices['iPad (gen 7)'] } },
     {
       name: 'mobile-small',
       testMatch: /(?:child-flow|mobile-layout)\.spec\.ts/,
