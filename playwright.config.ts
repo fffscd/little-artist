@@ -21,7 +21,7 @@ export default defineConfig({
     {
       name: 'mobile-standard',
       testMatch: /mobile-layout\.spec\.ts/,
-      use: { ...devices['iPhone 13'] },
+      use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
     },
     {
       name: 'mobile-landscape',

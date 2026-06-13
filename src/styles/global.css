@@ -131,12 +131,72 @@ h1, h2, p { margin-top: 0; }
   .homeHeader { align-items: flex-start; }
   .galleryButton { min-width: 58px; padding: 0 12px; font-size: 0; }
   .galleryButton span { font-size: 1.4rem; }
-  .todayCard { grid-template-columns: 1fr; }
+  .onboarding { gap: 8px; margin: 16px 0; padding: 12px; }
+  .onboarding div { padding: 4px; }
+  .todayCard { grid-template-columns: 1fr; min-height: 0; margin: 18px 0 26px; padding: 22px; border-radius: 26px; }
+  .todayCard h2 { font-size: 1.8rem; }
   .todayArt { display: none; }
   .lessonGrid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .lessonCard button { min-height: 210px; padding: 12px; }
-  .lessonArt { height: 115px; }
+  .lessonCard button { min-height: 190px; padding: 12px; }
+  .lessonArt { height: 100px; }
+  .sectionHeading h2 { font-size: 1.65rem; }
   .sectionHeading p { display: none; }
+  .homeFooter { flex-wrap: wrap; gap: 8px 16px; }
+
+  .lessonScreen { height: auto; min-height: 100dvh; padding: 8px 10px max(12px, env(safe-area-inset-bottom)); overflow: visible; }
+  .lessonHeader { min-height: 60px; gap: 10px; }
+  .lessonHeader h1 { font-size: 1.35rem; }
+  .lessonWorkspace { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 10px; padding: 6px 0; }
+  .stepGuide { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto 1fr auto; min-height: 0; padding: 12px; border-radius: 20px; text-align: left; }
+  .stepProgress { grid-column: 1 / -1; }
+  .guideArt { grid-row: 2 / 4; min-height: 100px; max-height: 130px; }
+  .stepGuide h2 { align-self: end; margin: 4px 0 2px 12px; font-size: 1.3rem; }
+  .stepGuide p { margin-left: 12px; font-size: .86rem; }
+  .canvasPanel { min-height: 430px; padding: 8px; border-radius: 20px; }
+  .paperLabel { top: 10px; left: 14px; }
+  .drawingCanvas { min-height: 260px; border-radius: 16px; }
+  .drawingToolbar { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 44px); align-items: stretch; justify-content: stretch; gap: 5px; padding-top: 8px; }
+  .colorTools { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; }
+  .widthTools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .colorTools, .widthTools { gap: 4px; padding-right: 0; border-right: 0; }
+  .colorTools button, .widthTools button, .toolButton { width: 100%; min-width: 0; min-height: 44px; border-radius: 12px; }
+  .colorTools button::after { width: 24px; height: 24px; }
+  .stepNavigation { position: sticky; z-index: 5; bottom: 0; width: 100%; gap: 8px; padding: 8px 0 max(4px, env(safe-area-inset-bottom)); background: linear-gradient(#fff7e800, var(--cream) 22%); }
+  .stepNavigation button { flex: 1; min-width: 0; padding: 0 10px; }
+
+  .standardScreen { padding: 18px 12px 36px; }
+  .standardHeader { gap: 12px; margin-bottom: 18px; }
+  .settingsCard, .infoCard, .dangerCard, .parentArtworkList { padding: 16px; border-radius: 20px; }
+  .settingsCard { gap: 12px; }
+  .settingsCard > div { min-width: 0; flex: 1; }
+  .switch { flex: 0 0 78px; }
+  .parentArtworkList div { flex-wrap: wrap; gap: 8px; }
+  .emptyGallery { padding: 48px 14px; }
+  .artworkGrid { gap: 10px; }
+  .artworkCard { padding: 10px; border-radius: 18px; }
+  .artworkDialog { inset: 10px; padding: 16px; border-radius: 22px; }
+  .artworkDialog svg { width: 100%; height: auto; max-height: calc(100dvh - 96px); }
+  .dialogClose { top: 8px; right: 8px; }
+
+  .completionScreen { justify-content: flex-start; padding: 20px 12px max(24px, env(safe-area-inset-bottom)); overflow: visible; }
+  .completionScreen h1 { font-size: 2rem; }
+  .completionFrame { width: 100%; margin: 12px 0 18px; padding: 10px; border-width: 8px; }
+  .completionActions { width: 100%; justify-content: center; }
+  .completionActions button { min-width: 0; flex: 1; padding: 0 12px; }
+  .errorBanner { width: calc(100% - 20px); max-width: 460px; }
+}
+
+@media (max-width: 360px) {
+  .homeScreen { padding-inline: 10px; }
+  .homeHeader h1, .standardHeader h1 { font-size: 1.65rem; }
+  .todayCard { padding: 18px; }
+  .todayCard h2 { font-size: 1.6rem; }
+  .lessonCard button { min-height: 178px; padding: 9px; }
+  .lessonArt { height: 92px; }
+  .lessonCard strong { font-size: 1.05rem; }
+  .completionActions { flex-direction: column; }
+  .completionActions button { width: 100%; flex: none; }
+  .artworkGrid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
