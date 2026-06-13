@@ -1,0 +1,144 @@
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { min-width: 320px; background: var(--cream); }
+button { min-width: var(--touch-size); min-height: var(--touch-size); font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 4px solid #4d9dbc; outline-offset: 3px; }
+button:disabled { cursor: default; opacity: .42; }
+h1, h2, p { margin-top: 0; }
+.eyebrow { color: var(--terracotta-dark); font-size: .78rem; font-weight: 850; letter-spacing: .12em; }
+.primaryButton { border: 0; border-radius: 18px; padding: 0 24px; background: var(--terracotta); color: white; font-weight: 850; box-shadow: 0 5px 0 var(--terracotta-dark); }
+.roundButton { border: 2px solid #ead7bf; border-radius: 50%; background: var(--paper); font-size: 2rem; line-height: 1; }
+
+.homeScreen { max-width: 1180px; margin: auto; padding: 28px clamp(18px, 4vw, 52px) 36px; }
+.homeHeader, .standardHeader, .lessonHeader, .sectionHeading, .homeFooter { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.homeHeader h1, .standardHeader h1, .lessonHeader h1 { margin: 3px 0 0; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+.galleryButton { border: 2px solid #e8cfae; border-radius: 18px; padding: 0 20px; background: var(--paper); font-weight: 800; }
+.onboarding { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 14px; align-items: stretch; margin: 22px 0; padding: 18px; border: 2px dashed #d9aa70; border-radius: 24px; background: #fffaf0; }
+.onboarding div { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 9px; padding: 8px; }
+.onboarding b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--wheat); }
+.onboarding span { font-size: 1.7rem; }
+.todayCard { display: grid; grid-template-columns: 1fr minmax(190px, 34%); align-items: center; min-height: 270px; margin: 26px 0 38px; padding: clamp(25px, 5vw, 52px); overflow: hidden; border-radius: 34px; background: linear-gradient(125deg, #f5d89d, #f9e8bf); box-shadow: 0 14px 35px #7952291a; }
+.todayCard h2 { max-width: 520px; margin: 8px 0 12px; font-size: clamp(1.8rem, 4vw, 3.1rem); line-height: 1.1; }
+.todayCard p { color: #7a5a3e; }
+.todayArt { width: 100%; max-height: 220px; filter: drop-shadow(0 12px 12px #96652c22); }
+.sectionHeading { align-items: end; margin-bottom: 16px; }
+.sectionHeading h2 { margin: 4px 0 0; font-size: 2rem; }
+.sectionHeading p { margin: 0; color: var(--muted); }
+.lessonGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.lessonCard { position: relative; border-radius: 24px; background: var(--paper); box-shadow: 0 8px 22px #6a422014; }
+.lessonCard button { width: 100%; height: 100%; min-height: 245px; padding: 18px; border: 2px solid transparent; border-radius: inherit; background: transparent; text-align: left; }
+.lessonCard button:hover { border-color: var(--lesson-accent); transform: translateY(-2px); }
+.lessonArt { display: block; width: 100%; height: 135px; margin: 6px auto 10px; }
+.lessonCard strong { display: block; font-size: 1.22rem; }
+.lessonCard small { color: var(--muted); }
+.lessonNumber { position: absolute; top: 14px; left: 14px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--lesson-accent) 30%, white); font-weight: 850; }
+.completeBadge { position: absolute; top: 16px; right: 14px; padding: 5px 9px; border-radius: 999px; background: #e3f2e6; color: #3f7250; font-size: .72rem; font-weight: 850; }
+.homeFooter { margin-top: 28px; color: var(--muted); font-size: .85rem; }
+.parentEntry { min-height: 42px; min-width: 72px; border: 0; background: transparent; color: var(--muted); }
+
+.lessonScreen { display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; padding: 16px 20px 18px; overflow: hidden; }
+.lessonHeader { min-height: 68px; }
+.lessonHeader h1 { font-size: 1.65rem; }
+.lessonWorkspace { display: grid; grid-template-columns: minmax(270px, 34%) 1fr; min-height: 0; gap: 18px; padding: 12px 0; }
+.stepGuide { display: flex; flex-direction: column; align-items: center; min-height: 0; padding: 20px; border-radius: 28px; background: #f8e4b9; text-align: center; }
+.stepProgress { width: 100%; display: flex; justify-content: space-between; align-items: center; font-weight: 850; }
+.stepProgress div { display: flex; gap: 5px; }
+.stepProgress i { width: 9px; height: 9px; border-radius: 50%; background: #d5b884; }
+.stepProgress i.active { background: var(--terracotta); }
+.guideArt { flex: 1; width: min(100%, 330px); min-height: 130px; }
+.stepGuide h2 { margin: 4px 0; font-size: clamp(1.3rem, 2.6vw, 2rem); }
+.stepGuide p { margin: 0; color: var(--muted); }
+.canvasPanel { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 0; padding: 14px; border: 2px solid #ead7bf; border-radius: 28px; background: var(--paper); box-shadow: 0 10px 25px #69431f16; }
+.paperLabel { position: absolute; z-index: 1; top: 15px; left: 22px; color: #a4866f; font-size: .8rem; font-weight: 800; pointer-events: none; }
+.drawingCanvas { width: 100%; height: 100%; min-height: 250px; touch-action: none; border-radius: 20px; background: var(--paper); }
+.drawingToolbar { display: flex; align-items: center; justify-content: center; gap: 9px; padding-top: 10px; border-top: 1px solid #efe1cf; }
+.colorTools, .widthTools { display: flex; gap: 6px; padding-right: 9px; border-right: 1px solid #e7d8c4; }
+.colorTools button, .widthTools button, .toolButton { min-width: 48px; min-height: 48px; border: 2px solid transparent; border-radius: 14px; background: #f7eddd; }
+.colorTools button::after { content: ''; display: block; width: 27px; height: 27px; margin: auto; border-radius: 50%; background: var(--swatch); }
+.widthTools button { display: grid; place-items: center; }
+.widthTools i { display: block; border-radius: 50%; background: var(--ink); }
+.drawingToolbar button.selected { border-color: var(--terracotta); box-shadow: 0 0 0 2px #f9d0bd; }
+.clearButton { font-size: .7rem; font-weight: 850; }
+.stepNavigation { display: flex; justify-content: center; gap: 14px; min-height: 62px; }
+.stepNavigation button { min-width: 140px; padding: 0 22px; border: 2px solid #e3cdb1; border-radius: 18px; background: var(--paper); font-weight: 850; }
+.stepNavigation .primaryButton { border: 0; background: var(--terracotta); color: white; }
+
+.standardScreen { max-width: 860px; min-height: 100dvh; margin: auto; padding: 30px 24px 50px; }
+.standardHeader { justify-content: flex-start; margin-bottom: 26px; }
+.settingsCard, .infoCard, .dangerCard, .parentArtworkList { margin: 16px 0; padding: 22px; border: 2px solid #ead7bf; border-radius: 24px; background: var(--paper); }
+.settingsCard { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.settingsCard h2, .infoCard h2, .dangerCard h2, .parentArtworkList h2 { margin-bottom: 6px; }
+.settingsCard p, .infoCard p, .dangerCard p { margin: 0; color: var(--muted); line-height: 1.65; }
+.switch { position: relative; width: 78px; border: 0; border-radius: 999px; background: #d8c8b8; }
+.switch span { position: absolute; top: 8px; left: 8px; width: 40px; height: 40px; border-radius: 50%; background: white; transition: .2s; }
+.switch.on { background: var(--sage); }
+.switch.on span { left: 30px; }
+.dangerCard { border-color: #e8b5a6; }
+.dangerButton { width: 100%; margin-top: 16px; border: 2px solid #c85a3c; border-radius: 16px; background: #fff3ef; color: #a83b22; font-weight: 850; }
+.parentArtworkList div { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-top: 1px solid #ead7bf; }
+.parentArtworkList button { min-height: 42px; border: 0; background: transparent; color: #a83b22; }
+
+.loadingScreen { display: grid; place-items: center; min-height: 100dvh; font-size: 1.35rem; font-weight: 800; }
+.errorBanner { position: fixed; z-index: 30; top: 14px; left: 50%; display: flex; align-items: center; gap: 16px; transform: translateX(-50%); padding: 10px 14px 10px 20px; border-radius: 18px; background: #7e3f2b; color: white; box-shadow: 0 8px 25px #3c241c33; }
+.errorBanner button { min-width: 36px; min-height: 36px; border: 0; border-radius: 50%; background: #ffffff22; color: white; }
+.completionScreen { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh; padding: 32px 20px; overflow: hidden; text-align: center; }
+.completionScreen h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3.7rem); }
+.completionScreen > p { color: var(--muted); }
+.completionFrame { width: min(520px, 85vw); margin: 18px 0 26px; padding: 20px; border: 14px solid #d8a968; border-radius: 18px; background: white; box-shadow: 0 18px 40px #59391e26; transform: rotate(-1deg); }
+.completionArtwork { display: block; width: 100%; }
+.completionActions { display: flex; gap: 14px; }
+.completionActions button { min-width: 150px; padding: 0 22px; border: 2px solid #e2c7a5; border-radius: 18px; background: var(--paper); font-weight: 850; }
+.completionActions .primaryButton { border: 0; background: var(--terracotta); color: white; }
+.confetti i { position: absolute; width: 12px; height: 28px; border-radius: 5px; background: var(--wheat); animation: float 2.8s ease-in-out infinite alternate; }
+.confetti i:nth-child(1) { top: 10%; left: 12%; transform: rotate(20deg); }
+.confetti i:nth-child(2) { top: 18%; right: 14%; background: var(--sage); animation-delay: -.5s; }
+.confetti i:nth-child(3) { bottom: 20%; left: 8%; background: var(--terracotta); animation-delay: -1s; }
+.confetti i:nth-child(4) { bottom: 12%; right: 12%; background: #4d9dbc; animation-delay: -1.5s; }
+.confetti i:nth-child(5) { top: 8%; left: 35%; background: #8b77b5; animation-delay: -.8s; }
+.confetti i:nth-child(6) { top: 12%; right: 36%; background: #d98aa6; animation-delay: -1.2s; }
+@keyframes float { to { translate: 0 16px; rotate: 20deg; } }
+.emptyGallery { display: grid; justify-items: center; padding: 70px 20px; border: 2px dashed #d9aa70; border-radius: 28px; background: #fffaf0; text-align: center; }
+.emptyGallery > span { font-size: 5rem; color: var(--wheat); }
+.emptyGallery p { color: var(--muted); }
+.artworkGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.artworkCard { padding: 14px; border: 2px solid #ead7bf; border-radius: 22px; background: var(--paper); text-align: left; box-shadow: 0 8px 18px #5f3e2012; }
+.artworkCard svg { width: 100%; border-radius: 14px; }
+.artworkCard strong, .artworkCard small { display: block; margin-top: 7px; }
+.artworkCard small { color: var(--muted); }
+.artworkDialog { position: fixed; z-index: 20; inset: 4vh 8vw; display: flex; flex-direction: column; align-items: center; padding: 28px; border: 0; border-radius: 30px; background: #fff8ec; box-shadow: 0 0 0 100vmax #3d28199e; }
+.artworkDialog svg { height: min(70vh, 700px); max-width: 100%; }
+.artworkDialog strong { font-size: 1.5rem; }
+.dialogClose { position: absolute; top: 16px; right: 16px; border: 0; border-radius: 50%; background: #f0dfca; font-size: 1.6rem; }
+
+@media (max-width: 850px) {
+  .lessonGrid { grid-template-columns: repeat(3, 1fr); }
+  .artworkGrid { grid-template-columns: repeat(2, 1fr); }
+  .onboarding { grid-template-columns: 1fr; }
+  .onboarding div { grid-template-columns: auto auto 1fr; }
+}
+
+@media (orientation: portrait) {
+  .lessonScreen { height: auto; min-height: 100dvh; overflow: visible; }
+  .lessonWorkspace { grid-template-columns: 1fr; grid-template-rows: minmax(270px, 34vh) minmax(500px, 1fr); }
+  .stepGuide { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; text-align: left; }
+  .stepProgress { grid-column: 1 / -1; }
+  .guideArt { grid-row: 2 / 4; min-height: 190px; }
+  .drawingToolbar { flex-wrap: wrap; }
+}
+
+@media (max-width: 620px) {
+  .homeScreen { padding: 18px 14px 28px; }
+  .homeHeader { align-items: flex-start; }
+  .galleryButton { min-width: 58px; padding: 0 12px; font-size: 0; }
+  .galleryButton span { font-size: 1.4rem; }
+  .todayCard { grid-template-columns: 1fr; }
+  .todayArt { display: none; }
+  .lessonGrid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .lessonCard button { min-height: 210px; padding: 12px; }
+  .lessonArt { height: 115px; }
+  .sectionHeading p { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

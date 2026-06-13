@@ -1,0 +1,15 @@
+:root {
+  color: #5a3a28;
+  background: #fff7e8;
+  font-family: ui-rounded, "SF Pro Rounded", "PingFang SC", system-ui, sans-serif;
+  font-synthesis: none;
+  --cream: #fff7e8;
+  --paper: #fffcf5;
+  --terracotta: #e66b3d;
+  --terracotta-dark: #bd4b25;
+  --wheat: #f2c879;
+  --sage: #7ea68a;
+  --ink: #5a3a28;
+  --muted: #8b6f5d;
+  --touch-size: 56px;
+}
