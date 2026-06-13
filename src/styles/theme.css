@@ -3,6 +3,8 @@
   background: #fff7e8;
   font-family: ui-rounded, "SF Pro Rounded", "PingFang SC", system-ui, sans-serif;
   font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --cream: #fff7e8;
   --paper: #fffcf5;
   --terracotta: #e66b3d;

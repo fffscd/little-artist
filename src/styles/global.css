@@ -1,9 +1,11 @@
 * { box-sizing: border-box; }
 html, body, #root { min-height: 100%; margin: 0; }
+html, body { overflow-x: hidden; }
 body { min-width: 320px; background: var(--cream); }
-button { min-width: var(--touch-size); min-height: var(--touch-size); font: inherit; color: inherit; cursor: pointer; }
+button { min-width: var(--touch-size); min-height: var(--touch-size); font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 button:focus-visible { outline: 4px solid #4d9dbc; outline-offset: 3px; }
 button:disabled { cursor: default; opacity: .42; }
+img, svg { max-width: 100%; }
 h1, h2, p { margin-top: 0; }
 .eyebrow { color: var(--terracotta-dark); font-size: .78rem; font-weight: 850; letter-spacing: .12em; }
 .primaryButton { border: 0; border-radius: 18px; padding: 0 24px; background: var(--terracotta); color: white; font-weight: 850; box-shadow: 0 5px 0 var(--terracotta-dark); }
@@ -186,17 +188,101 @@ h1, h2, p { margin-top: 0; }
   .errorBanner { width: calc(100% - 20px); max-width: 460px; }
 }
 
-@media (max-width: 360px) {
-  .homeScreen { padding-inline: 10px; }
-  .homeHeader h1, .standardHeader h1 { font-size: 1.65rem; }
-  .todayCard { padding: 18px; }
+@media (max-width: 400px) {
+  .homeScreen { padding: 14px 10px 22px; }
+  .homeHeader { gap: 12px; }
+  .homeHeader h1, .standardHeader h1, .sectionHeading h2 { font-size: 1.55rem; }
+  .galleryButton { min-width: 50px; padding: 0 10px; }
+  .onboarding { gap: 6px; margin: 12px 0; padding: 10px; border-radius: 20px; }
+  .onboarding span { font-size: 1.4rem; }
+  .todayCard { padding: 16px; }
   .todayCard h2 { font-size: 1.6rem; }
-  .lessonCard button { min-height: 178px; padding: 9px; }
-  .lessonArt { height: 92px; }
-  .lessonCard strong { font-size: 1.05rem; }
-  .completionActions { flex-direction: column; }
-  .completionActions button { width: 100%; flex: none; }
-  .artworkGrid { grid-template-columns: 1fr; }
+  .lessonGrid { gap: 8px; }
+  .lessonCard { border-radius: 20px; }
+  .lessonCard button { min-height: 178px; padding: 10px; }
+  .lessonArt { height: 90px; }
+
+  .lessonScreen { padding: 6px 8px max(10px, env(safe-area-inset-bottom)); }
+  .lessonHeader { min-height: 54px; gap: 8px; }
+  .lessonHeader h1 { font-size: 1.25rem; }
+  .lessonWorkspace { gap: 8px; padding: 4px 0; }
+  .stepGuide { grid-template-columns: 90px minmax(0, 1fr); padding: 10px; border-radius: 18px; }
+  .guideArt { max-height: 110px; }
+  .stepGuide h2 { margin-left: 8px; font-size: 1.15rem; }
+  .stepGuide p { margin-left: 8px; font-size: .8rem; }
+  .canvasPanel { min-height: 380px; padding: 6px; }
+  .paperLabel { top: 8px; left: 12px; font-size: .74rem; }
+  .drawingCanvas { min-height: 240px; }
+  .drawingToolbar { grid-template-columns: minmax(0, 1fr) repeat(3, 40px); gap: 4px; padding-top: 6px; }
+  .colorTools, .widthTools { gap: 3px; }
+  .colorTools button, .widthTools button, .toolButton { min-height: 40px; border-radius: 10px; }
+  .colorTools button::after { width: 20px; height: 20px; }
+  .stepNavigation { gap: 6px; padding: 6px 0 max(4px, env(safe-area-inset-bottom)); }
+  .stepNavigation button { padding: 0 8px; font-size: .92rem; }
+
+  .standardScreen { padding: 14px 10px 28px; }
+  .settingsCard, .infoCard, .dangerCard { padding: 14px; }
+  .settingsCard { gap: 10px; }
+  .emptyGallery { padding: 36px 12px; }
+
+  .completionScreen { padding: 14px 10px max(18px, env(safe-area-inset-bottom)); }
+  .completionScreen h1 { font-size: 1.75rem; }
+  .completionFrame { border-width: 7px; margin: 10px 0 14px; padding: 8px; }
+  .completionActions { gap: 10px; }
+  .completionActions button { padding: 0 10px; font-size: .95rem; }
+  .errorBanner { top: 8px; padding: 8px 10px 8px 14px; font-size: .9rem; }
+}
+
+@media (max-width: 360px) {
+  .homeScreen { padding: 12px 8px 20px; }
+  .homeHeader h1, .standardHeader h1 { font-size: 1.5rem; }
+  .eyebrow { font-size: .72rem; }
+  .galleryButton { min-width: 46px; padding: 0 8px; }
+  .todayCard { padding: 14px; border-radius: 22px; }
+  .todayCard h2 { font-size: 1.45rem; }
+  .lessonGrid { gap: 6px; }
+  .lessonCard { border-radius: 18px; }
+  .lessonCard button { min-height: 168px; padding: 8px; }
+  .lessonArt { height: 82px; }
+  .lessonCard strong { font-size: 1rem; }
+  .lessonCard small { font-size: .78rem; }
+  .lessonNumber { top: 10px; left: 10px; width: 26px; height: 26px; font-size: .85rem; }
+  .completeBadge { top: 12px; right: 10px; font-size: .68rem; }
+
+  .lessonScreen { padding: 4px 6px max(8px, env(safe-area-inset-bottom)); }
+  .lessonHeader { min-height: 48px; gap: 6px; }
+  .lessonHeader h1 { font-size: 1.15rem; }
+  .stepGuide { grid-template-columns: 82px minmax(0, 1fr); padding: 8px; border-radius: 16px; }
+  .guideArt { max-height: 96px; }
+  .stepGuide h2 { margin-left: 6px; font-size: 1.05rem; }
+  .stepGuide p { margin-left: 6px; font-size: .76rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .canvasPanel { min-height: 340px; padding: 5px; border-radius: 16px; }
+  .paperLabel { top: 6px; left: 10px; font-size: .7rem; }
+  .drawingCanvas { min-height: 220px; border-radius: 12px; }
+  .drawingToolbar { grid-template-columns: minmax(0, 1fr) repeat(3, 38px); gap: 3px; padding-top: 5px; }
+  .colorTools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .colorTools, .widthTools { gap: 3px; }
+  .colorTools button, .widthTools button, .toolButton { min-height: 38px; border-radius: 10px; }
+  .colorTools button::after { width: 18px; height: 18px; }
+  .stepNavigation { gap: 5px; padding: 4px 0 max(4px, env(safe-area-inset-bottom)); }
+  .stepNavigation button { padding: 0 7px; font-size: .85rem; }
+
+  .standardScreen { padding: 12px 8px 22px; }
+  .standardHeader { gap: 8px; margin-bottom: 12px; }
+  .settingsCard, .infoCard, .dangerCard { padding: 12px; border-radius: 16px; }
+  .emptyGallery { padding: 30px 10px; border-radius: 22px; }
+  .artworkGrid { grid-template-columns: 1fr; gap: 8px; }
+  .artworkCard { padding: 8px; border-radius: 16px; }
+
+  .completionScreen { padding: 12px 8px max(14px, env(safe-area-inset-bottom)); }
+  .completionScreen h1 { font-size: 1.6rem; }
+  .completionFrame { border-width: 6px; margin: 8px 0 12px; padding: 6px; border-radius: 14px; }
+  .completionActions { flex-direction: column; gap: 8px; }
+  .completionActions button { width: 100%; flex: none; font-size: .9rem; }
+
+  .artworkDialog { inset: 0; border-radius: 0; padding: 12px; }
+  .artworkDialog svg { width: 100%; height: auto; max-height: calc(100dvh - 60px); }
+  .errorBanner { top: 4px; width: calc(100% - 12px); padding: 6px 8px 6px 12px; font-size: .82rem; border-radius: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
