@@ -13,6 +13,21 @@ export default defineConfig({
   projects: [
     { name: 'ipad-landscape', use: { ...devices['iPad (gen 7) landscape'] } },
     { name: 'ipad-portrait', use: { ...devices['iPad (gen 7)'] } },
+    {
+      name: 'mobile-small',
+      testMatch: /(?:child-flow|mobile-layout)\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true },
+    },
+    {
+      name: 'mobile-standard',
+      testMatch: /mobile-layout\.spec\.ts/,
+      use: { ...devices['iPhone 13'] },
+    },
+    {
+      name: 'mobile-landscape',
+      testMatch: /mobile-layout\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 568, height: 320 }, isMobile: true, hasTouch: true },
+    },
     { name: 'offline-chromium', testMatch: /offline\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
   ],
 })
